@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: '/assets/data/events.json'
+  apiUrl: 'http://localhost:3000/laliga'
 };

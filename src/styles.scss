@@ -1,5 +1,7 @@
 @use 'styles/variables' as *;
 @use 'styles/theme' as *;
+@import "leaflet/dist/leaflet.css";
+
 
 html, body {
   margin: 0;

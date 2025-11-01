@@ -1,0 +1,215 @@
+<section class="event-detail">
+  @if (event(); as e) {
+
+    <header class="detail-header">
+      <h2 class="match-title">
+        <img
+          class="logo"
+          [src]="e.homeTeam.logo"
+          [alt]="'Escudo ' + e.homeTeam.name"
+          (error)="onImgError($event)"
+        />
+        <span class="teams">
+          {{ e.homeTeam.name }}
+          <span class="vs">vs</span>
+          {{ e.awayTeam.name }}
+        </span>
+        <img
+          class="logo"
+          [src]="e.awayTeam.logo"
+          [alt]="'Escudo ' + e.awayTeam.name"
+          (error)="onImgError($event)"
+        />
+      </h2>
+    </header>
+
+
+    @if (isEditing()) {
+      <form class="event-form" (submit)="saveChanges()" novalidate>
+
+        <div class="grid-2">
+          <label>
+            Fecha
+            <input type="date" [value]="e.date" (input)="updateDate($event)" required />
+          </label>
+
+          <label>
+            Hora
+            <input type="time" [value]="e.time" (input)="updateTime($event)" required />
+          </label>
+        </div>
+
+
+        <label>
+          Estadio
+          <input
+            type="text"
+            list="stadiums"
+            [value]="e.stadium"
+            (input)="updateStadium($event)"
+            required
+          />
+        </label>
+
+        <datalist id="stadiums">
+          @for (s of stadiums; track s.name) {
+            <option [value]="s.name"></option>
+          }
+        </datalist>
+
+
+        @if (e.stadium) {
+          <div id="map" class="stadium-map"></div>
+        }
+
+
+        <fieldset class="teams-fieldset">
+          <legend>Equipos</legend>
+          <div class="team-row">
+
+            <div class="team-col">
+              <label>
+                Local — Nombre
+                <input
+                  type="text"
+                  list="teams"
+                  [value]="e.homeTeam.name"
+                  (input)="updateHomeTeamName($event)"
+                  required
+                />
+              </label>
+
+              <label>
+                Local — Logo 
+                <input
+                  type="url"
+                  inputmode="url"
+                  [value]="e.homeTeam.logo"
+                  (change)="updateHomeTeamLogo($event)"
+                  required
+                  pattern="https?://.+"
+                />
+              </label>
+            </div>
+
+            <div class="team-col">
+              <label>
+                Visitante — Nombre
+                <input
+                  type="text"
+                  list="teams"
+                  [value]="e.awayTeam.name"
+                  (input)="updateAwayTeamName($event)"
+                  required
+                />
+              </label>
+
+              <label>
+                Visitante — Logo
+                <input
+                  type="url"
+                  inputmode="url"
+                  [value]="e.awayTeam.logo"
+                  (change)="updateAwayTeamLogo($event)"
+                  required
+                  pattern="https?://.+"
+                />
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+
+        <datalist id="teams">
+          @for (team of teams; track team) {
+            <option [value]="team"></option>
+          }
+        </datalist>
+
+
+        <div class="grid-3 score-grid">
+          <label>
+            Goles local
+            <input
+              type="number"
+              min="0"
+              step="1"
+              [value]="e.score.home"
+              (input)="updateScoreHome($event)"
+              required
+            />
+          </label>
+
+          <div class="score-big" aria-hidden="true">—</div>
+
+          <label>
+            Goles visitante
+            <input
+              type="number"
+              min="0"
+              step="1"
+              [value]="e.score.away"
+              (input)="updateScoreAway($event)"
+              required
+            />
+          </label>
+        </div>
+
+
+        <label>
+          Estado
+          <select [value]="e.status" (change)="updateStatus($event)" required>
+            <option value="upcoming">Próximo</option>
+            <option value="completed">Finalizado</option>
+            <option value="suspended">Suspendido</option>
+          </select>
+        </label>
+
+
+        <div class="actions">
+          <button type="submit" class="btn confirm">Guardar cambios</button>
+          <button type="button" class="btn danger" (click)="confirmDelete()">Eliminar</button>
+          <button type="button" class="btn ghost" (click)="toggleEdit()">Cancelar</button>
+        </div>
+      </form>
+    }
+
+    @else {
+      <div class="event-info">
+        <p><strong>Fecha:</strong> {{ e.date }}</p>
+        <p><strong>Hora:</strong> {{ e.time }}</p>
+        <p><strong>Estadio:</strong> {{ e.stadium }}</p>
+
+        @if (e.stadium) {
+          <div id="map" class="stadium-map"></div>
+        }
+
+        <p class="score-line">
+          <strong>Marcador:</strong>
+          <span class="score-pill">{{ e.score.home }}</span>
+          <span class="dash">—</span>
+          <span class="score-pill">{{ e.score.away }}</span>
+        </p>
+
+        <p><strong>Estado:</strong> {{ e.status }}</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn confirm" (click)="toggleEdit()">Editar</button>
+        <button type="button" class="btn danger" (click)="confirmDelete()">Eliminar</button>
+      </div>
+    }
+  }
+  @else {
+    <div class="loading">Cargando evento...</div>
+  }
+
+
+  @if (showDialog() && dialogConfig()) {
+    <app-dialog
+      [config]="dialogConfig()!"
+      (confirm)="onDialogConfirm()"
+      (cancel)="onDialogCancel()"
+    />
+  }
+</section>

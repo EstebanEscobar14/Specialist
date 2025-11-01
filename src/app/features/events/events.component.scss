@@ -42,6 +42,7 @@
   outline: none;
   transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
   animation: fade-in-up 380ms ease both;
+  cursor: pointer;
 
   /* Borde lateral según estado */
   border-inline-start: 6px solid

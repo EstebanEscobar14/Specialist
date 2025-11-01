@@ -2,6 +2,8 @@ import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EventsService } from './events.service';
 import { SportsEvent } from './event.model';
+import { Router } from '@angular/router';
+import { DEFAULT_FALLBACK_IMAGE } from '../../core/components/dialog/dialog.model';
 
 @Component({
   selector: 'app-events',
@@ -16,7 +18,10 @@ export class EventsComponent implements OnInit {
   totalPages = signal(38);
   jornadas = signal<number[]>(Array.from({ length: 38 }, (_, i) => i + 1));
 
-  constructor(private eventsService: EventsService) {}
+  constructor(
+    private eventsService: EventsService,
+    private router: Router,
+  ) {}
 
   ngOnInit(): void {
     const jornadaActual = this.calcularJornadaActual();
@@ -62,7 +67,10 @@ export class EventsComponent implements OnInit {
 
   onImgError(ev: Event): void {
     const img = ev.target as HTMLImageElement;
-    if (!img || img.src.includes('fallback.png')) return;
-    img.src = 'assets/fallback.png';
+  img.src = DEFAULT_FALLBACK_IMAGE;
+  }
+
+  goToDetail(id: number): void {
+    this.router.navigate(['/events', id]);
   }
 }

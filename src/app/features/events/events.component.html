@@ -25,7 +25,8 @@
         [class.completed]="event.status === 'completed'"
         [attr.aria-label]="event.homeTeam.name + ' vs ' + event.awayTeam.name"
         tabindex="0"
-      >
+         (click)="goToDetail(event.id)">
+
         <header class="event-card__header">
           <h3 class="event-title">
             <span class="sr-only">Partido:</span>

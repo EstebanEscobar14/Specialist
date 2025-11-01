@@ -1,0 +1,48 @@
+@if (isVisible()) {
+  <!-- Fondo semitransparente -->
+  <div class="dialog-overlay" (click)="onCancel()"></div>
+
+  <!-- Contenedor del diálogo -->
+  <div
+    class="dialog-container animate-pop"
+    role="dialog"
+    aria-modal="true"
+    [style.background-color]="theme().backgroundColor"
+    [style.color]="theme().textColor"
+  >
+    <!-- Cabecera -->
+    <header class="dialog-header" [style.border-color]="accentColor()">
+      <span class="dialog-icon" [style.color]="accentColor()">{{ icon() }}</span>
+      <h2 class="dialog-title">{{ config().title }}</h2>
+    </header>
+
+    <!-- Mensaje -->
+    @if (config().text) {
+      <p class="dialog-message">{{ config().text }}</p>
+    }
+
+    <!-- Acciones -->
+    <footer class="dialog-actions">
+      @if (showCancel) {
+        <button
+          type="button"
+          class="btn cancel"
+          (click)="onCancel()"
+          [style.border-color]="theme().cancelColor"
+          [style.color]="theme().textColor"
+        >
+          {{ cancelText }}
+        </button>
+      }
+
+      <button
+        type="button"
+        class="btn confirm"
+        (click)="onConfirm()"
+        [style.background-color]="accentColor()"
+      >
+        {{ confirmText }}
+      </button>
+    </footer>
+  </div>
+}

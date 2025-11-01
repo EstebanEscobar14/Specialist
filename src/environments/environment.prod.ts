@@ -1,4 +1,4 @@
 export const environment = {
-  production: true,
-  apiUrl: '/assets/mock/events.json'
+  production: false,
+  apiUrl: 'http://localhost:3000/laliga'
 };
