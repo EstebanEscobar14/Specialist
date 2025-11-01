@@ -1,47 +1,42 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, NavigationEnd } from '@angular/router';
 import { LocalEventsService } from '../../core/services/local-events.service';
 import { SportsEvent } from './event.model';
+import { selectEvents, selectLoading } from '../../store/events.selectors';
 import { DEFAULT_FALLBACK_IMAGE } from '../../core/components/dialog/dialog.model';
 import { filter } from 'rxjs/operators';
+import { Store } from '@ngrx/store';
+import { loadEvents } from '../../store/events.actions';
 
 @Component({
   selector: 'app-events',
   standalone: true,
   imports: [CommonModule],
   templateUrl: './events.component.html',
-  styleUrls: ['./events.component.scss']
+  styleUrls: ['./events.component.scss'],
 })
 export class EventsComponent implements OnInit {
-  events = signal<SportsEvent[]>([]);
+  private store = inject(Store);
+  private router = inject(Router);
+
+  events = this.store.selectSignal(selectEvents);
+  loading = this.store.selectSignal(selectLoading);
   currentPage = signal(1);
   totalPages = signal(38);
   jornadas = signal<number[]>(Array.from({ length: 38 }, (_, i) => i + 1));
-
-  constructor(
-    private eventsService: LocalEventsService,
-    private router: Router
-  ) {}
-
   ngOnInit(): void {
     const jornadaActual = this.calcularJornadaActual();
     this.currentPage.set(jornadaActual);
     this.loadEvents(jornadaActual);
-    this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(() => {
+    this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => {
       this.loadEvents(this.currentPage());
     });
   }
 
-  loadEvents(page: number = 1): void {
-    sessionStorage.removeItem('sports_events');
-    this.eventsService.getEvents(page).subscribe({
-      next: res => {
-        this.events.set(res.laliga);
-        this.currentPage.set(page);
-      },
-      error: err => console.error('Error cargando jornada:', err)
-    });
+  loadEvents(page: number): void {
+    this.store.dispatch(loadEvents({ matchday: page }));
+    this.currentPage.set(page);
   }
 
   private calcularJornadaActual(): number {
