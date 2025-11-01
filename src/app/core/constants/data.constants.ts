@@ -29,7 +29,7 @@ export interface StadiumLocation {
 
 export const AVAILABLE_STADIUMS: StadiumLocation[] = [
   { name: 'Santiago Bernabéu', lat: 40.4531, lng: -3.6883 },
-  { name: 'Camp Nou', lat: 41.3809, lng: 2.1228 },
+  { name: 'Spotify Camp Nou', lat: 41.3809, lng: 2.1228 },
   { name: 'Metropolitano', lat: 40.4362, lng: -3.5995 },
   { name: 'Ramón Sánchez-Pizjuán', lat: 37.383, lng: -5.9702 },
   { name: 'Reale Arena', lat: 43.3033, lng: -1.973 },

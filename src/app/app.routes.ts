@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './features/home/home.component';
-import { NotFoundComponent } from './features/not-found/not-found.component';
+
 
 export const routes: Routes = [
   {
@@ -16,7 +15,7 @@ export const routes: Routes = [
   {
     path: 'events',
     loadChildren: () =>
-      import('./features/events/events-routing').then((m) => m.EVENTS_ROUTES),
+      import('./features/events/events-routing').then((m) => ({ default: m.EVENTS_ROUTES })),
   },
   {
     path: '**',

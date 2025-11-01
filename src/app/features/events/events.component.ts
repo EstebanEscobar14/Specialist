@@ -1,9 +1,10 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { EventsService } from './events.service';
+import { Router, NavigationEnd } from '@angular/router';
+import { LocalEventsService } from '../../core/services/local-events.service';
 import { SportsEvent } from './event.model';
-import { Router } from '@angular/router';
 import { DEFAULT_FALLBACK_IMAGE } from '../../core/components/dialog/dialog.model';
+import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-events',
@@ -19,24 +20,27 @@ export class EventsComponent implements OnInit {
   jornadas = signal<number[]>(Array.from({ length: 38 }, (_, i) => i + 1));
 
   constructor(
-    private eventsService: EventsService,
-    private router: Router,
+    private eventsService: LocalEventsService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
     const jornadaActual = this.calcularJornadaActual();
     this.currentPage.set(jornadaActual);
     this.loadEvents(jornadaActual);
+    this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(() => {
+      this.loadEvents(this.currentPage());
+    });
   }
 
   loadEvents(page: number = 1): void {
+    sessionStorage.removeItem('sports_events');
     this.eventsService.getEvents(page).subscribe({
-      next: (res) => {
+      next: res => {
         this.events.set(res.laliga);
-
         this.currentPage.set(page);
       },
-      error: (err) => console.error('Error cargando jornada:', err)
+      error: err => console.error('Error cargando jornada:', err)
     });
   }
 
@@ -67,7 +71,7 @@ export class EventsComponent implements OnInit {
 
   onImgError(ev: Event): void {
     const img = ev.target as HTMLImageElement;
-  img.src = DEFAULT_FALLBACK_IMAGE;
+    img.src = DEFAULT_FALLBACK_IMAGE;
   }
 
   goToDetail(id: number): void {

@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges,  AfterViewInit } from '@angular/core';
 import * as L from 'leaflet';
 
 @Component({

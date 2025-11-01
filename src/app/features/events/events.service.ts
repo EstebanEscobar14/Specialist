@@ -118,16 +118,16 @@ export class EventsService {
   }
 
 
-updateEvent(event: SportsEvent): Observable<SportsEvent> {
-  return this.http.put<SportsEvent>(`${this.baseUrl}/${event.id}`, event);
-}
+// updateEvent(event: SportsEvent): Observable<SportsEvent> {
+//   return this.http.put<SportsEvent>(`${this.baseUrl}/${event.id}`, event);
+// }
 
-deleteEvent(id: number): Observable<void> {
-  return this.http.delete<void>(`${this.baseUrl}/${id}`);
-}
-createEvent(event: SportsEvent): Observable<SportsEvent> {
-  return this.http.post<SportsEvent>(this.baseUrl, event);
-}
+// deleteEvent(id: number): Observable<void> {
+//   return this.http.delete<void>(`${this.baseUrl}/${id}`);
+// }
+// createEvent(event: SportsEvent): Observable<SportsEvent> {
+//   return this.http.post<SportsEvent>(this.baseUrl, event);
+// }
 
 
 }
